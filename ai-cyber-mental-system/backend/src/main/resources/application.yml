@@ -1,0 +1,18 @@
+﻿server:
+  port: 8080
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/cyber_mental_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:root}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+ml:
+  service:
+    url: ${ML_SERVICE_URL:http://127.0.0.1:8000}
+security:
+  jwt:
+    secret: ${JWT_SECRET:cybermentaljwtsecretkeymustbe32chars!}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000}
